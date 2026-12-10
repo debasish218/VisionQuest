@@ -1,0 +1,23 @@
+data_dir: data
+cpu_threads: 4
+workers: 1
+queue_size: 8
+dense_fps: 16
+processing:
+  profile: tracks
+  backend: torch
+  device: CPU
+  tracking_fps: 8
+  semantic_fps: 1
+  resolution: 640
+  confidence: 0.1
+  iou: 0.7
+  batch_size: 4
+tracking:
+  track_high_thresh: 0.25
+  track_low_thresh: 0.1
+  new_track_thresh: 0.25
+  track_buffer: 30
+  match_thresh: 0.8
+  fuse_score: true
+allow_cloud_video: false

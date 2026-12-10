@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    image: visionquery:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - vision_data:/srv/data
+      - vision_models:/srv/models
+      - ./configs/default.yaml:/srv/configs/default.yaml:ro
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  dashboard:
+    image: visionquery:local
+    depends_on:
+      - api
+    command: streamlit run frontend/dashboard.py --server.address 0.0.0.0 --server.port 8501 --server.maxUploadSize 1024 --browser.gatherUsageStats false
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      VISIONQUERY_API: http://api:8000
+      VISIONQUERY_MEDIA_API: http://127.0.0.1:8000
+volumes:
+  vision_data:
+  vision_models:

@@ -1,0 +1,525 @@
+{
+  "summary": {
+    "cv": {
+      "cases": 4,
+      "accuracy": 0.75,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.5,
+      "true_positives": 1,
+      "true_negatives": 1,
+      "false_positives": 0,
+      "missed_positives": 1,
+      "mean_temporal_iou": 0.2928,
+      "mean_matched_start_error_seconds": 0.1200000000000001,
+      "abstentions": 1,
+      "mean_end_to_end_seconds": 4.667642183249882
+    },
+    "vlm": {
+      "cases": 4,
+      "accuracy": 0.75,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "true_positives": 2,
+      "true_negatives": 1,
+      "false_positives": 0,
+      "missed_positives": 0,
+      "mean_temporal_iou": 0.6321595373199476,
+      "mean_matched_start_error_seconds": 0.56,
+      "abstentions": 0,
+      "mean_end_to_end_seconds": 55.31536627325204
+    },
+    "hybrid": {
+      "cases": 4,
+      "accuracy": 0.5,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "false_positive_rate": 1.0,
+      "false_negative_rate": 0.0,
+      "true_positives": 2,
+      "true_negatives": 0,
+      "false_positives": 1,
+      "missed_positives": 0,
+      "mean_temporal_iou": 0.2928,
+      "mean_matched_start_error_seconds": 0.1200000000000001,
+      "abstentions": 0,
+      "mean_end_to_end_seconds": 87.89821195925015
+    }
+  },
+  "cases": [
+    {
+      "case": "summit-handshake",
+      "video_id": "b11b4435f73a4526a5387d91c79157fd",
+      "query": "Are two people shaking hands?",
+      "mode": "cv",
+      "provider": "none",
+      "query_id": "2f93e210eb8446b9a1ccf8bf42214ea5",
+      "expected": "detected",
+      "predicted": "detected",
+      "answer": "Found matching visual evidence.",
+      "temporal_ious": [
+        0.5856
+      ],
+      "matched_start_errors_seconds": [
+        0.1200000000000001
+      ],
+      "predicted_intervals": [
+        [
+          1.0,
+          4.125
+        ]
+      ],
+      "expected_intervals": [
+        [
+          1.12,
+          2.95
+        ]
+      ],
+      "query_response_seconds": 5.297959366998839,
+      "preprocessing_seconds": 4.893682853999053,
+      "query_excluding_preprocessing_seconds": 0.40427651299978606,
+      "end_to_end_seconds": 5.297959366998839,
+      "sampled_peak_rss_bytes": 540487680,
+      "mean_process_cpu_percent": 558.7056817456804,
+      "resource_scope": "app",
+      "frames_processed": 41,
+      "api_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "summit-handshake",
+      "video_id": "b11b4435f73a4526a5387d91c79157fd",
+      "query": "Are two people shaking hands?",
+      "mode": "vlm",
+      "provider": "ollama",
+      "query_id": "933eeaea733e45979eab9f360705c8e8",
+      "expected": "detected",
+      "predicted": "detected",
+      "answer": "Found matching visual evidence.",
+      "temporal_ious": [
+        0.4825949367088608
+      ],
+      "matched_start_errors_seconds": [
+        1.12
+      ],
+      "predicted_intervals": [
+        [
+          0.0,
+          3.792
+        ]
+      ],
+      "expected_intervals": [
+        [
+          1.12,
+          2.95
+        ]
+      ],
+      "query_response_seconds": 55.40954531200259,
+      "preprocessing_seconds": 0,
+      "query_excluding_preprocessing_seconds": 55.40954531200259,
+      "end_to_end_seconds": 55.40954531200259,
+      "sampled_peak_rss_bytes": 4517527552,
+      "mean_process_cpu_percent": 396.7908394880382,
+      "resource_scope": "app_and_ollama",
+      "frames_processed": 0,
+      "api_calls": 1,
+      "input_tokens": 416,
+      "output_tokens": 61,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "summit-handshake",
+      "video_id": "b11b4435f73a4526a5387d91c79157fd",
+      "query": "Are two people shaking hands?",
+      "mode": "hybrid",
+      "provider": "ollama",
+      "query_id": "93c8f2f0097a42f5baddba52a8187aaa",
+      "expected": "detected",
+      "predicted": "detected",
+      "answer": "Found matching visual evidence.",
+      "temporal_ious": [
+        0.5856
+      ],
+      "matched_start_errors_seconds": [
+        0.1200000000000001
+      ],
+      "predicted_intervals": [
+        [
+          1.0,
+          4.125
+        ]
+      ],
+      "expected_intervals": [
+        [
+          1.12,
+          2.95
+        ]
+      ],
+      "query_response_seconds": 64.68327512700125,
+      "preprocessing_seconds": 0,
+      "query_excluding_preprocessing_seconds": 64.68327512700125,
+      "end_to_end_seconds": 64.68327512700125,
+      "sampled_peak_rss_bytes": 4520828928,
+      "mean_process_cpu_percent": 385.9266549349401,
+      "resource_scope": "app_and_ollama",
+      "frames_processed": 0,
+      "api_calls": 2,
+      "input_tokens": 518,
+      "output_tokens": 75,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "historical-handshake",
+      "video_id": "32a688ed7cb34eae849e6bdb396288de",
+      "query": "Are two people shaking hands?",
+      "mode": "cv",
+      "provider": "none",
+      "query_id": "8ab03630821e4baa92cf93816eaab34d",
+      "expected": "detected",
+      "predicted": "not_detected",
+      "answer": "No matching evidence was detected in the sampled frames.",
+      "temporal_ious": [
+        0.0
+      ],
+      "matched_start_errors_seconds": [],
+      "predicted_intervals": [],
+      "expected_intervals": [
+        [
+          0.0,
+          2.9
+        ]
+      ],
+      "query_response_seconds": 2.526735112998722,
+      "preprocessing_seconds": 2.5156117569968046,
+      "query_excluding_preprocessing_seconds": 0.011123356001917273,
+      "end_to_end_seconds": 2.526735112998722,
+      "sampled_peak_rss_bytes": 607485952,
+      "mean_process_cpu_percent": 780.4537918735914,
+      "resource_scope": "app",
+      "frames_processed": 24,
+      "api_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "historical-handshake",
+      "video_id": "32a688ed7cb34eae849e6bdb396288de",
+      "query": "Are two people shaking hands?",
+      "mode": "vlm",
+      "provider": "ollama",
+      "query_id": "00c1e4313da74d929a11c80ed476915a",
+      "expected": "detected",
+      "predicted": "detected",
+      "answer": "Found matching visual evidence.",
+      "temporal_ious": [
+        0.7817241379310345
+      ],
+      "matched_start_errors_seconds": [
+        0.0
+      ],
+      "predicted_intervals": [
+        [
+          0.0,
+          2.267
+        ]
+      ],
+      "expected_intervals": [
+        [
+          0.0,
+          2.9
+        ]
+      ],
+      "query_response_seconds": 56.408979242001806,
+      "preprocessing_seconds": 0,
+      "query_excluding_preprocessing_seconds": 56.408979242001806,
+      "end_to_end_seconds": 56.408979242001806,
+      "sampled_peak_rss_bytes": 4593500160,
+      "mean_process_cpu_percent": 396.4617034471684,
+      "resource_scope": "app_and_ollama",
+      "frames_processed": 0,
+      "api_calls": 1,
+      "input_tokens": 416,
+      "output_tokens": 61,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "historical-handshake",
+      "video_id": "32a688ed7cb34eae849e6bdb396288de",
+      "query": "Are two people shaking hands?",
+      "mode": "hybrid",
+      "provider": "ollama",
+      "query_id": "a5ee5f2969494150b848d0ad8633e695",
+      "expected": "detected",
+      "predicted": "detected",
+      "answer": "Found matching visual evidence.",
+      "temporal_ious": [
+        0.0
+      ],
+      "matched_start_errors_seconds": [],
+      "predicted_intervals": [
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "expected_intervals": [
+        [
+          0.0,
+          2.9
+        ]
+      ],
+      "query_response_seconds": 60.972742410001956,
+      "preprocessing_seconds": 6.552826903000096,
+      "query_excluding_preprocessing_seconds": 54.41991550700186,
+      "end_to_end_seconds": 60.972742410001956,
+      "sampled_peak_rss_bytes": 5229969408,
+      "mean_process_cpu_percent": 366.54083639075213,
+      "resource_scope": "app_and_ollama",
+      "frames_processed": 3,
+      "api_calls": 1,
+      "input_tokens": 412,
+      "output_tokens": 62,
+      "cache_hits": 1,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "waving-negative",
+      "video_id": "c89cf20a607144ea8f4bde0219e945b7",
+      "query": "Are two people shaking hands?",
+      "mode": "cv",
+      "provider": "none",
+      "query_id": "2f6a49ea965c4fe78282739d9b448b75",
+      "expected": "not_detected",
+      "predicted": "not_detected",
+      "answer": "No matching evidence was detected in the sampled frames.",
+      "temporal_ious": [],
+      "matched_start_errors_seconds": [],
+      "predicted_intervals": [],
+      "expected_intervals": [],
+      "query_response_seconds": 3.922749229001056,
+      "preprocessing_seconds": 3.897099570996943,
+      "query_excluding_preprocessing_seconds": 0.025649658004113007,
+      "end_to_end_seconds": 3.922749229001056,
+      "sampled_peak_rss_bytes": 1195868160,
+      "mean_process_cpu_percent": 750.4940612147419,
+      "resource_scope": "app",
+      "frames_processed": 42,
+      "api_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "waving-negative",
+      "video_id": "c89cf20a607144ea8f4bde0219e945b7",
+      "query": "Are two people shaking hands?",
+      "mode": "vlm",
+      "provider": "ollama",
+      "query_id": "27a4233d7c3a4ea794b639c126b8a2e1",
+      "expected": "not_detected",
+      "predicted": "not_detected",
+      "answer": "The VLM found no match in the sampled frames.",
+      "temporal_ious": [],
+      "matched_start_errors_seconds": [],
+      "predicted_intervals": [],
+      "expected_intervals": [],
+      "query_response_seconds": 53.84440825800266,
+      "preprocessing_seconds": 0,
+      "query_excluding_preprocessing_seconds": 53.84440825800266,
+      "end_to_end_seconds": 53.84440825800266,
+      "sampled_peak_rss_bytes": 4783915008,
+      "mean_process_cpu_percent": 396.3457059039772,
+      "resource_scope": "app_and_ollama",
+      "frames_processed": 0,
+      "api_calls": 1,
+      "input_tokens": 416,
+      "output_tokens": 44,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "waving-negative",
+      "video_id": "c89cf20a607144ea8f4bde0219e945b7",
+      "query": "Are two people shaking hands?",
+      "mode": "hybrid",
+      "provider": "ollama",
+      "query_id": "879a56e11df44530a5472cf898609473",
+      "expected": "not_detected",
+      "predicted": "detected",
+      "answer": "Found matching visual evidence.",
+      "temporal_ious": [],
+      "matched_start_errors_seconds": [],
+      "predicted_intervals": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          4.0,
+          4.0
+        ]
+      ],
+      "expected_intervals": [],
+      "query_response_seconds": 170.2242944369973,
+      "preprocessing_seconds": 0.9091443729994353,
+      "query_excluding_preprocessing_seconds": 169.31515006399786,
+      "end_to_end_seconds": 170.2242944369973,
+      "sampled_peak_rss_bytes": 5290639360,
+      "mean_process_cpu_percent": 395.86593807231566,
+      "resource_scope": "app_and_ollama",
+      "frames_processed": 6,
+      "api_calls": 3,
+      "input_tokens": 1236,
+      "output_tokens": 203,
+      "cache_hits": 1,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "summit-occluded",
+      "video_id": "85f1134ecc9c461e9b6903536afa8404",
+      "query": "Are two people shaking hands?",
+      "mode": "cv",
+      "provider": "none",
+      "query_id": "fb2dc8db6f2a40648bbca06b2d443855",
+      "expected": "uncertain",
+      "predicted": "uncertain",
+      "answer": "The available visual evidence is inconclusive.",
+      "temporal_ious": [],
+      "matched_start_errors_seconds": [],
+      "predicted_intervals": [],
+      "expected_intervals": [],
+      "query_response_seconds": 6.92312502400091,
+      "preprocessing_seconds": 6.745375468999555,
+      "query_excluding_preprocessing_seconds": 0.17774955500135547,
+      "end_to_end_seconds": 6.92312502400091,
+      "sampled_peak_rss_bytes": 1255899136,
+      "mean_process_cpu_percent": 737.3837656119334,
+      "resource_scope": "app",
+      "frames_processed": 74,
+      "api_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "summit-occluded",
+      "video_id": "85f1134ecc9c461e9b6903536afa8404",
+      "query": "Are two people shaking hands?",
+      "mode": "vlm",
+      "provider": "ollama",
+      "query_id": "80673fa2d19d41e08d94c9362b1f1cf0",
+      "expected": "uncertain",
+      "predicted": "detected",
+      "answer": "Found matching visual evidence.",
+      "temporal_ious": [],
+      "matched_start_errors_seconds": [],
+      "predicted_intervals": [
+        [
+          0.0,
+          2.542
+        ]
+      ],
+      "expected_intervals": [],
+      "query_response_seconds": 55.5985322810011,
+      "preprocessing_seconds": 0,
+      "query_excluding_preprocessing_seconds": 55.5985322810011,
+      "end_to_end_seconds": 55.5985322810011,
+      "sampled_peak_rss_bytes": 4822245376,
+      "mean_process_cpu_percent": 396.8450082186723,
+      "resource_scope": "app_and_ollama",
+      "frames_processed": 0,
+      "api_calls": 1,
+      "input_tokens": 416,
+      "output_tokens": 54,
+      "cache_hits": 0,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case": "summit-occluded",
+      "video_id": "85f1134ecc9c461e9b6903536afa8404",
+      "query": "Are two people shaking hands?",
+      "mode": "hybrid",
+      "provider": "ollama",
+      "query_id": "eb2dadf1744945caa92e4a2b9764fc35",
+      "expected": "uncertain",
+      "predicted": "detected",
+      "answer": "Found matching visual evidence.",
+      "temporal_ious": [],
+      "matched_start_errors_seconds": [],
+      "predicted_intervals": [
+        [
+          2.875,
+          2.875
+        ]
+      ],
+      "expected_intervals": [],
+      "query_response_seconds": 55.712535863000085,
+      "preprocessing_seconds": 0,
+      "query_excluding_preprocessing_seconds": 55.712535863000085,
+      "end_to_end_seconds": 55.712535863000085,
+      "sampled_peak_rss_bytes": 4823842816,
+      "mean_process_cpu_percent": 397.37914738688085,
+      "resource_scope": "app_and_ollama",
+      "frames_processed": 0,
+      "api_calls": 1,
+      "input_tokens": 424,
+      "output_tokens": 62,
+      "cache_hits": 1,
+      "estimated_api_cost_usd": null
+    }
+  ],
+  "backend_profiles": [],
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux",
+    "cpu": "x86_64",
+    "logical_cpu_count": 12,
+    "packages": {
+      "av": "17.1.0",
+      "torch": "2.8.0+cpu",
+      "ultralytics": "8.3.203",
+      "transformers": "4.57.6",
+      "faiss-cpu": "1.16.1",
+      "onnxruntime": "1.32.0",
+      "openvino": "2026.5.1"
+    },
+    "processing": {
+      "profile": "tracks",
+      "tracking_fps": 8,
+      "semantic_fps": 1,
+      "resolution": 640,
+      "confidence": 0.1,
+      "iou": 0.7,
+      "class_ids": null,
+      "batch_size": 4,
+      "backend": "torch",
+      "device": "CPU"
+    },
+    "provider": "ollama",
+    "cpu_threads": 4,
+    "vlm_frames": 5,
+    "vlm_windows": 3,
+    "ollama_text": "qwen3:4b",
+    "ollama_vision": "gemma3:4b"
+  }
+}

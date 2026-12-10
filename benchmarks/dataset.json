@@ -1,0 +1,47 @@
+{
+  "sources": {
+    "historical": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Handshake.webm",
+      "sha256": "40070fa80ab726377e81b72802f25023558bfea2e012665c87142b0d34650468",
+      "author": "Thomas Edison Company",
+      "license": "Public domain",
+      "attribution": "https://commons.wikimedia.org/wiki/File:Handshake.webm"
+    },
+    "wave": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/HandWaveExample.webm",
+      "sha256": "4be68b156d3281f5c4c2a777c75060479635eb75486b704f183a70c5db08972e",
+      "author": "NMu11er",
+      "license": "CC BY-SA 4.0",
+      "attribution": "https://commons.wikimedia.org/wiki/File:HandWaveExample.webm"
+    },
+    "summit": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Bilaterale_tra_Matteo_Renzi_e_Angela_Merke-G7_4-5_giugno_2014.webm",
+      "sha256": "a85b8beef0a865cb977f1a793d2c9324943606db60e3960aa254f83f73ac8136",
+      "author": "Palazzo Chigi",
+      "license": "CC BY 3.0",
+      "attribution": "https://commons.wikimedia.org/wiki/File:Bilaterale_tra_Matteo_Renzi_e_Angela_Merke-G7_4-5_giugno_2014.webm"
+    }
+  },
+  "cases": [
+    {"id": "summit-handshake", "source": "summit", "trim": [8.0, 13.0], "expected": "detected",
+     "intervals": [[1.12, 2.95]], "note": "Modern handshake from an oblique view followed by a frontal view."},
+    {"id": "historical-handshake", "source": "historical", "trim": [0, 3.0], "expected": "detected",
+     "intervals": [[0, 2.9]], "note": "Low-resolution, grainy footage with hands already in contact at the start."},
+    {"id": "waving-negative", "source": "wave", "trim": [0, 5.2], "expected": "not_detected",
+     "note": "Three people stand close, wave and lower their hands. Sparse person boxes below are normalized.",
+     "tracks": [
+       {"track_id": "left", "time": 0.5, "box": [0.31, 0.025, 0.475, 0.875]},
+       {"track_id": "middle", "time": 0.5, "box": [0.466, 0.076, 0.61, 0.875]},
+       {"track_id": "right", "time": 0.5, "box": [0.61, 0.062, 0.75, 0.875]},
+       {"track_id": "left", "time": 2.5, "box": [0.304, 0.024, 0.478, 0.875]},
+       {"track_id": "middle", "time": 2.5, "box": [0.471, 0.075, 0.615, 0.875]},
+       {"track_id": "right", "time": 2.5, "box": [0.613, 0.064, 0.753, 0.875]},
+       {"track_id": "left", "time": 4.5, "box": [0.298, 0.024, 0.478, 0.875]},
+       {"track_id": "middle", "time": 4.5, "box": [0.466, 0.075, 0.62, 0.875]},
+       {"track_id": "right", "time": 4.5, "box": [0.606, 0.064, 0.75, 0.875]}
+     ]},
+    {"id": "summit-occluded", "source": "summit", "trim": [8.0, 13.0], "expected": "uncertain",
+     "mask": [0.49, 0.46, 0.78, 0.95],
+     "note": "The underlying handshake region is intentionally obscured; the label refers to observable evidence."}
+  ]
+}

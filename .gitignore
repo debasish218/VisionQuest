@@ -1,0 +1,39 @@
+# Python environments, caches, and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+/build/
+/dist/
+
+# Local credentials and machine configuration
+.env
+.env.*
+!.env.example
+/.aws/
+/.agents/
+/.codex/
+/.streamlit/secrets.toml
+*.pem
+*.key
+.DS_Store
+
+# Uploaded media, generated reports, model weights, and runtime stores
+/data/
+/models/
+/reports/
+*.pt
+*.onnx
+*_openvino_model/
+*.safetensors
+*.gguf
+*.faiss
+*.sqlite3
+*.sqlite3-*
+*.log

@@ -1,0 +1,13 @@
+.git
+.agents
+.aws
+.codex
+.venv
+.env
+data
+models
+reports
+__pycache__
+.pytest_cache
+.ruff_cache
+*.egg-info
