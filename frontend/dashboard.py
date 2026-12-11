@@ -8,6 +8,7 @@ import streamlit as st
 
 API = os.getenv("VISIONQUERY_API", "http://127.0.0.1:8000").rstrip("/")
 MEDIA_API = os.getenv("VISIONQUERY_MEDIA_API", API).rstrip("/")
+DEFAULT_TO_LOCAL_OLLAMA = os.getenv("VISIONQUERY_DEFAULT_PROVIDER") == "ollama"
 st.set_page_config(page_title="VisionQuery", page_icon="🎞️", layout="wide")
 
 
@@ -59,6 +60,10 @@ def evidence(answer, video):
     status = answer["status"].replace("_", " ").capitalize()
     st.markdown(f"**{status}**")
     st.write(answer["answer"])
+    roles = {"planner": "Text planning", "vision": "Visual review"}
+    for role, usage in answer["usage"].items():
+        if usage["input_tokens"] or usage["output_tokens"] or usage["cache_hits"]:
+            st.caption(f"{roles[role]} · {usage.get('model') or usage['provider']}")
     for index, event in enumerate(answer["events"], 1):
         start, end = event["start_time"], event["end_time"]
         label = event["activity"].replace("_", " ").capitalize()
@@ -156,12 +161,23 @@ with search:
             )
             a, b = st.columns(2)
             names = {"cv": "Computer vision", "vlm": "Vision-language model", "hybrid": "Hybrid"}
-            mode = a.selectbox("Execution mode", list(names), format_func=names.get)
+            modes = list(names)
+            default_mode = "hybrid" if DEFAULT_TO_LOCAL_OLLAMA else "cv"
+            mode = a.selectbox(
+                "Execution mode", modes, index=modes.index(default_mode), format_func=names.get
+            )
             choices = ["none", "ollama"] + (["gemini"] if st.session_state.get("cloud_enabled") else [])
+            if DEFAULT_TO_LOCAL_OLLAMA:
+                choices.insert(0, "auto")
             provider = b.selectbox(
                 "Model provider",
                 choices,
-                format_func={"none": "None", "ollama": "Local Ollama", "gemini": "Cloud Gemini"}.get,
+                format_func={
+                    "auto": "Automatic (local Ollama for Hybrid and VLM)",
+                    "none": "None",
+                    "ollama": "Local Ollama",
+                    "gemini": "Cloud Gemini",
+                }.get,
             )
             with st.expander("Time range and region"):
                 t0, t1 = st.columns(2)
@@ -175,6 +191,9 @@ with search:
                 }
             submit = st.form_submit_button("Search video", type="primary")
         if submit and question.strip():
+            selected_provider = provider
+            if provider == "auto":
+                selected_provider = "none" if mode == "cv" else "ollama"
             with st.spinner("Analyzing the requested evidence…"):
                 answer = request(
                     "POST",
@@ -183,7 +202,7 @@ with search:
                         video_id=video_id,
                         query=question,
                         mode=mode,
-                        provider=provider,
+                        provider=selected_provider,
                         processing=options,
                         start_time=start,
                         end_time=end or None,

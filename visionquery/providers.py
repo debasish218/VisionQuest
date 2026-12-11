@@ -145,4 +145,4 @@ class Provider:
         cost = None
         if self.kind == "gemini" and inp is not None and out is not None:
             cost = (self.usage["input_tokens"] * inp + self.usage["output_tokens"] * out) / 1e6
-        return dict(self.usage, provider=self.kind, estimated_cost_usd=cost)
+        return dict(self.usage, provider=self.kind, model=self.model, estimated_cost_usd=cost)

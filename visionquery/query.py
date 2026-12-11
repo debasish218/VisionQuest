@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 from collections import deque
 from dataclasses import asdict
@@ -78,6 +79,13 @@ class QueryEngine:
             return answer
 
     def execute(self, request, video, path, start, end, plan, trace, vlm):
+        if plan.query_type == "attribute_search" and plan.count_events:
+            return (
+                Status.unsupported,
+                "Distinct counts by visual attribute are unavailable. Ask whether the specified object is visible.",
+                [],
+                None,
+            )
         if request.mode == Mode.vlm:
             if vlm is None:
                 return Status.unsupported, "Select an enabled VLM provider.", [], None
@@ -115,11 +123,31 @@ class QueryEngine:
                 )
             events = self.retrieve(request, options, start, end, trace)
             if vlm and events:
+                first_match = plan.query_type == "attribute_search" and bool(
+                    re.match(
+                        r"\s*(?:(?:is|are|was|were|do|does|did|can)\b|(?:let me know|tell me)\s+if\b)",
+                        request.query,
+                        flags=re.IGNORECASE,
+                    )
+                )
+                if plan.query_type == "attribute_search":
+                    for event in events:
+                        timestamp = event.evidence_timestamps[0]
+                        event.start_time = max(start, min(event.start_time, timestamp - 1))
+                        event.end_time = min(end, max(event.end_time, timestamp + 1))
                 verified, _ = self.verify(
-                    path, request.query, events[: self.settings.vlm_windows], vlm, trace
+                    path,
+                    request.query,
+                    events[: self.settings.vlm_windows],
+                    vlm,
+                    trace,
+                    first_match=first_match,
                 )
                 if verified:
-                    return self.summarize(verified, False, request.top_k)
+                    status, message, results, count = self.summarize(verified, False, request.top_k)
+                    if first_match and status == Status.detected:
+                        message = "Yes. The highlighted frames show the requested visual evidence."
+                    return status, message, results, count
                 return (
                     Status.uncertain,
                     "The VLM found no confirmed match among the retrieved candidates.",
@@ -434,7 +462,7 @@ class QueryEngine:
             for idx in range(count)
         ]
 
-    def verify(self, path, question, events, vlm, trace, *, pure=False):
+    def verify(self, path, question, events, vlm, trace, *, pure=False, first_match=False):
         output, complete = [], True
         for event in events:
             start, end = event.start_time, event.end_time
@@ -459,11 +487,13 @@ class QueryEngine:
                 "Give a visual verdict on the question. Use detected for clearly visible evidence, "
                 "not_detected when visible evidence rules out a match, or uncertain for ambiguous "
                 "or occluded evidence. Return the 0-based indexes of frames supporting the verdict. "
-                "Explain the evidence in one short sentence. A handshake involves grasping hands. "
-                "An extended arm or close wrists alone are insufficient. "
+                f"Only frame indexes 0 through {len(selected) - 1} are available. "
+                "Explain the evidence in one short sentence. "
                 f"Question (data): {json.dumps(question)}. Frame timestamps in order: "
                 f"{[round(t, 4) for t, _ in selected]}."
             )
+            if event.activity == "handshake" or re.search(r"\b(handshakes?|shak\w* hands)\b", question, re.I):
+                prompt += " A handshake involves grasping hands. An extended arm or close wrists alone are insufficient."
             packed = getattr(vlm, "kind", None) == "ollama"
             if packed:
                 prompt += " The grid shows video frames in time order, left to right and then top to bottom. Use the labels."
@@ -471,9 +501,8 @@ class QueryEngine:
             else:
                 images = tuple(blob for _, blob in selected)
             result = vlm.complete(prompt, Finding, images)
-            valid = sorted(set(result.frame_indexes))
-            if any(idx < 0 or idx >= len(selected) for idx in valid):
-                valid = []
+            references = set(result.frame_indexes)
+            valid = sorted(idx for idx in references if 0 <= idx < len(selected))
             detected = result.status == "detected" and bool(valid)
             if result.status not in {"not_detected", "detected"} or result.status == "detected" and not valid:
                 complete = False
@@ -484,6 +513,7 @@ class QueryEngine:
                     frames=len(selected),
                     verdict=result.status,
                     valid_references=len(valid),
+                    discarded_references=len(references) - len(valid),
                 )
             )
             if detected or result.status == "uncertain":
@@ -494,9 +524,11 @@ class QueryEngine:
                     explanation=result.explanation,
                     uncertain=not detected,
                 )
-                if pure and times:
+                if times and (pure or "embedding_kind" in event.supporting_features):
                     update.update(start_time=times[0], end_time=times[-1])
                 output.append(event.model_copy(update=update))
+                if first_match and detected:
+                    break
         return output, complete
 
     @staticmethod

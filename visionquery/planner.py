@@ -33,6 +33,7 @@ ALIASES = {
 INTERACTION = {Activity.handshake, Activity.high_five, Activity.hug, Activity.exchange, Activity.approaching}
 REGION = {Activity.entering, Activity.leaving}
 VLM_REQUIRED = {Activity.high_five, Activity.hug, Activity.exchange}
+COLORS = "red|maroon|burgundy|blue|green|yellow|orange|black|white|silver|gr[ae]y|brown|purple|pink"
 
 
 def canonical(label):
@@ -77,6 +78,19 @@ def deterministic(question, has_region=False):
         if re.search(rf"\b(?:{ALIASES.get(label, re.escape(label) + '(?:s|es)?')})\b", query)
     ]
     count = bool(re.search(r"\b(how many|count|number of)\b", query))
+    color_objects = [
+        label
+        for label in objects
+        if re.search(rf"\b(?:{COLORS})(?:[ -]colou?r(?:ed)?)?\s+{re.escape(label)}(?:s|es)?\b", query)
+    ]
+    if color_objects:
+        return QueryPlan(
+            query_type="attribute_search",
+            required_objects=color_objects,
+            required_features=["visual_embeddings"],
+            requires_vlm_verification=True,
+            count_events=count,
+        )
     if (
         re.search(r"\b(red|blue|green|yellow|black|white|wearing|clothing)\b", query)
         and ("person" in objects or "shirt" in query)
@@ -140,10 +154,19 @@ def plan_query(request, provider=None):
     )
     try:
         plan = provider.complete(prompt, QueryPlan)
+        if fallback.query_type == "attribute_search":
+            return fallback, "Preserved the visual attribute from the question"
         if fallback.activity is not None and (
             plan.activity != fallback.activity or plan.count_events != fallback.count_events
         ):
             return fallback, "Deterministic fallback for an explicitly named activity"
+        if plan.activity is not None and fallback.query_type in {
+            "object_presence",
+            "object_count",
+            "unique_tracks",
+            "timestamp_localization",
+        }:
+            return fallback, "Deterministic fallback for an explicit object query"
         labels = [canonical(label) for label in plan.required_objects]
         if any(label not in COCO_NAMES for label in labels):
             raise ValueError("unsupported object class")

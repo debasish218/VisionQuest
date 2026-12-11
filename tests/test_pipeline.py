@@ -233,6 +233,8 @@ def test_vlm_requires_valid_source_frame_references(tmp_path):
     result, complete = engine.verify(source, "Handshake?", [window], StubProvider([0, 1]), [], pure=True)
     assert complete and result[0].evidence_timestamps[0] == 0
     assert len(result[0].evidence_timestamps) == 2
+    result, complete = engine.verify(source, "Handshake?", [window], StubProvider([0, 999]), [], pure=True)
+    assert complete and result[0].evidence_timestamps == [0]
     result, complete = engine.verify(source, "Handshake?", [window], StubProvider([999]), [], pure=True)
     assert not complete and not result
 
@@ -305,11 +307,19 @@ def test_gemini_consent_retry_and_cache(monkeypatch, tmp_path):
         "input_tokens": 20,
         "output_tokens": 12,
         "estimated_cost_usd": None,
+        "model": "test-model",
         "provider": "gemini",
     }
 
 
-def test_explicit_activity_survives_inconsistent_llm_plan():
+@pytest.mark.parametrize(
+    ("question", "category", "activity"),
+    [
+        ("Are two people shaking hands?", "person_interaction", "handshake"),
+        ("Is there a person visible in the clip?", "object_presence", None),
+    ],
+)
+def test_explicit_query_survives_inconsistent_llm_plan(question, category, activity):
     from visionquery.planner import plan_query
     from visionquery.schemas import QueryPlan, QueryRequest
 
@@ -317,9 +327,23 @@ def test_explicit_activity_survives_inconsistent_llm_plan():
         def complete(self, prompt, schema):
             return QueryPlan(query_type="object_interaction", activity="object_exchange", count_events=True)
 
-    plan, trace = plan_query(
-        QueryRequest(video_id="test", query="Are two people shaking hands?"), IncorrectPlanner()
-    )
-    assert plan.activity == "handshake"
-    assert plan.minimum_people == 2 and not plan.count_events
+    plan, trace = plan_query(QueryRequest(video_id="test", query=question), IncorrectPlanner())
+    assert plan.query_type == category and plan.activity == activity
+    assert not plan.count_events
     assert "fallback" in trace
+
+
+def test_color_qualified_object_query_keeps_color():
+    from visionquery.planner import deterministic, plan_query
+    from visionquery.schemas import QueryPlan, QueryRequest
+
+    class GenericObjectPlanner:
+        def complete(self, prompt, schema):
+            return QueryPlan(query_type="object_presence", required_objects=["car"])
+
+    plan, _ = plan_query(
+        QueryRequest(video_id="test", query="Is there any red car let me know?"), GenericObjectPlanner()
+    )
+    assert plan.query_type == "attribute_search" and plan.required_objects == ["car"]
+    count = deterministic("Is there any red colour car? If yes then how many?")
+    assert count.query_type == "attribute_search" and count.count_events

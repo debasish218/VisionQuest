@@ -70,6 +70,8 @@ ollama pull gemma3:4b
 
 Select **Local Ollama** in the dashboard. The default Ollama address is `http://127.0.0.1:11434`. Inside Compose, set `ollama_url` to a reachable address such as `http://host.docker.internal:11434` and configure the host service to listen on the appropriate Docker-facing interface. Requests unload each local LLM after use to bound model residency.
 
+Start the dashboard with `VISIONQUERY_DEFAULT_PROVIDER=ollama` to default to Hybrid mode and select local Ollama automatically for Hybrid and VLM queries. Query results show which models ran for text planning and visual review.
+
 Gemini is optional. Set `allow_cloud_video: true`, choose a supported `gemini_model` in YAML, and export `GEMINI_API_KEY` before starting the API. Selected JPEG frames and the query text are sent to Google when the Gemini provider is selected. API availability, quotas, and pricing depend on the model and account. Optional input and output rates in YAML enable estimated cost reporting. [Gemini API](https://ai.google.dev/api/generate-content) · [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
 
 For OpenVINO and ONNX Runtime, install the relevant extra and export both YOLO models at the desired resolution:
