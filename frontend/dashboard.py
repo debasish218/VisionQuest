@@ -1,4 +1,4 @@
-"""Streamlit interface for a privately hosted VisionQuery backend."""
+"""Streamlit interface for a privately hosted VisionQuest backend."""
 
 import json
 import os
@@ -9,7 +9,7 @@ import streamlit as st
 API = os.getenv("VISIONQUERY_API", "http://127.0.0.1:8000").rstrip("/")
 MEDIA_API = os.getenv("VISIONQUERY_MEDIA_API", API).rstrip("/")
 DEFAULT_TO_LOCAL_OLLAMA = os.getenv("VISIONQUERY_DEFAULT_PROVIDER") == "ollama"
-st.set_page_config(page_title="VisionQuery", page_icon="🎞️", layout="wide")
+st.set_page_config(page_title="VisionQuest", page_icon="🎞️", layout="wide")
 
 
 def request(method, path, **kwargs):
@@ -21,7 +21,7 @@ def request(method, path, **kwargs):
         detail = error.response.json().get("error", {}).get("message")
         st.error(detail or f"Request failed (HTTP {error.response.status_code}).")
     except (ValueError, httpx.RequestError) as error:
-        st.error(f"Could not reach the VisionQuery API. {error}")
+        st.error(f"Could not reach the VisionQuest API. {error}")
     return None
 
 
@@ -90,7 +90,7 @@ def evidence(answer, video):
             st.json(answer["usage"])
 
 
-st.title("VisionQuery")
+st.title("VisionQuest")
 with st.sidebar:
     machine_status()
     uploaded = st.file_uploader("Video file", type=["mp4", "avi", "mov", "mkv"])

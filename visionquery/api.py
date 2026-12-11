@@ -51,7 +51,7 @@ def create_app(settings=None, processor_factory=Processor, engine_factory=QueryE
             jobs.close()
 
     app = FastAPI(
-        title="VisionQuery",
+        title="VisionQuest",
         version="0.1.0",
         lifespan=lifespan,
         description="CPU-first video indexing and timestamped visual evidence.",

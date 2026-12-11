@@ -1,6 +1,6 @@
-# VisionQuery
+# VisionQuest
 
-Search local video with natural language and open the frames or clips that support each answer. VisionQuery combines YOLO11, ByteTrack, pose rules, and CLIP retrieval. An optional vision-language model reviews selected frames.
+Search local video with natural language and open the frames or clips that support each answer. VisionQuest combines YOLO11, ByteTrack, pose rules, and CLIP retrieval. An optional vision-language model reviews selected frames.
 
 ## Run on Linux
 
@@ -57,13 +57,13 @@ A track ID identifies a track within a processing run. Re-entry, occlusion, asso
 
 ### Dashboard example
 
-Hybrid mode answers “Is there a red car?” using Qwen3 for query planning and Gemma 3 to review the visual evidence.
+Hybrid mode answers “Is there a red car?” using Qwen3 for query planning and Gemma 3 to review the visual evidence. The screenshots show the dashboard under its previous name, VisionQuery.
 
-![VisionQuery dashboard showing the red-car query, Detected status, and the 9.00–9.50 second match](docs/images/hybrid-red-car-query.png)
+![VisionQuest dashboard showing the red-car query, Detected status, and the 9.00–9.50 second match](docs/images/hybrid-red-car-query.png)
 
 The evidence view shows the red car parked on the left, partly hidden behind a table.
 
-![VisionQuery evidence frame showing the red car on the left side of the street](docs/images/hybrid-red-car-evidence.png)
+![VisionQuest evidence frame showing the red car on the left side of the street](docs/images/hybrid-red-car-evidence.png)
 
 ## Models and inference
 
@@ -108,7 +108,7 @@ The benchmark downloads checksum-pinned licensed source videos, produces the eva
 
 ## License
 
-VisionQuery uses the [GNU AGPL v3](LICENSE) because its default detector, pose models, and ByteTrack adapter use Ultralytics. Ultralytics also offers an Enterprise license for deployments that need different terms. An ONNX or OpenVINO export does not remove the original model's terms. [Ultralytics licensing](https://www.ultralytics.com/license)
+VisionQuest uses the [GNU AGPL v3](LICENSE) because its default detector, pose models, and ByteTrack adapter use Ultralytics. Ultralytics also offers an Enterprise license for deployments that need different terms. An ONNX or OpenVINO export does not remove the original model's terms. [Ultralytics licensing](https://www.ultralytics.com/license)
 
 Qwen3 4B is published under Apache 2.0. Gemma 3 4B uses the Gemma Terms of Use. CLIP has its own model card and use limitations. Benchmark video licenses are listed separately and apply to the source footage and generated derivatives. [Qwen3 4B](https://ollama.com/library/qwen3:4b) · [Gemma 3 4B](https://ollama.com/library/gemma3:4b) · [OpenAI CLIP model card](https://huggingface.co/openai/clip-vit-base-patch32) · [OpenAI CLIP source license](https://github.com/openai/CLIP/blob/main/LICENSE)
 
