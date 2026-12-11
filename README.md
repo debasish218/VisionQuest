@@ -55,6 +55,16 @@ The three modes share the same query interface.
 
 A track ID identifies a track within a processing run. Re-entry, occlusion, association errors, and camera cuts can split or switch IDs. They cannot establish identity between videos. Pose activities are image-space heuristics. CLIP cosine similarity and detector confidence describe their specific model outputs. Neither is a calibrated probability of an activity. The answer reports uncertainty when the available evidence does not resolve the question.
 
+### Dashboard example
+
+Hybrid mode answers “Is there a red car?” using Qwen3 for query planning and Gemma 3 to review the visual evidence.
+
+![VisionQuery dashboard showing the red-car query, Detected status, and the 9.00–9.50 second match](docs/images/hybrid-red-car-query.png)
+
+The evidence view shows the red car parked on the left, partly hidden behind a table.
+
+![VisionQuery evidence frame showing the red car on the left side of the street](docs/images/hybrid-red-car-evidence.png)
+
 ## Models and inference
 
 The first use of a model downloads its published weights. For offline use, provision weights and the CLIP cache first, then set `HF_HUB_OFFLINE=1` and `YOLO_OFFLINE=true`. `configs/default.yaml` controls frame rates, input resolution, detector thresholds, ByteTrack thresholds, workers, and provider settings. Set `VISIONQUERY_CONFIG` to load another YAML file.
